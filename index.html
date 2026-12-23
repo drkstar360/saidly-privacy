@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="How Saidly, the private voice recorder and transcriber for Android, handles your information.">
+<title>Saidly privacy policy</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/Newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face {
+  font-family: "Schibsted Grotesk";
+  src: url("fonts/SchibstedGrotesk.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Newsreader";
+  src: url("fonts/Newsreader.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Newsreader";
+  src: url("fonts/Newsreader-Italic.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* The steno pad: pale green paper, fountain-pen ink, the red margin rule and
+   faint blue lines. Every line box is one 32px ruled line, so the text sits
+   on the rules. */
+:root {
+  color-scheme: light dark;
+  --paper: #EEF2EA;
+  --ink: #1B2A33;
+  --graphite: #56636B;
+  --ruled: #C3D5DF;
+  --rule-red: #D2463C;
+  --highlighter: #F3E48C;
+  --mark-ink: #1E2A4A;
+  --mark-dot: #FF6B5A;
+  --line: 32px;
+  --margin-w: 13.5rem;
+  --gap: 2.5rem;
+  --text-w: 37rem;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #132028;
+    --ink: #E6ECE4;
+    --graphite: #97A6AC;
+    --ruled: #24363F;
+    --rule-red: #E5574A;
+    --highlighter: #5C5320;
+    --mark-ink: #F7F3EC;
+  }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background-color: var(--paper);
+  background-image: linear-gradient(to bottom,
+    transparent calc(var(--line) - 1px), var(--ruled) calc(var(--line) - 1px));
+  background-size: 100% var(--line);
+  /* Puts each rule just under the text's baseline. */
+  background-position: 0 -7px;
+  color: var(--ink);
+  font: 400 18px/var(--line) "Newsreader", Georgia, serif;
+  font-optical-sizing: auto;
+  font-kerning: normal;
+}
+::selection { background: var(--highlighter); color: var(--ink); }
+
+.sheet {
+  position: relative;
+  min-height: 100vh;
+  max-width: calc(var(--margin-w) + var(--gap) + var(--text-w) + 4rem);
+  margin: 0 auto;
+  padding: calc(var(--line) * 2) 2rem calc(var(--line) * 2);
+  display: grid;
+  grid-template-columns: var(--margin-w) minmax(0, var(--text-w));
+  column-gap: var(--gap);
+  align-content: start;
+}
+/* The margin rule runs the full height of the page. */
+.sheet::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(2rem + var(--margin-w) + var(--gap) / 2 - 1px);
+  width: 2px;
+  background: var(--rule-red);
+}
+
+.in-margin { grid-column: 1; text-align: right; }
+.in-text { grid-column: 2; }
+.row { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; }
+
+.mark { display: block; height: calc(var(--line) * 2); width: auto; margin-left: auto; }
+.mark path { stroke: var(--mark-ink); }
+.mark circle { fill: var(--mark-dot); }
+
+h1, h2, .meta, .note {
+  font-family: "Schibsted Grotesk", system-ui, sans-serif;
+  margin: 0;
+}
+h1 { font-size: 27px; font-weight: 650; line-height: var(--line); letter-spacing: -0.01em; }
+.meta { font-size: 15px; color: var(--graphite); line-height: var(--line); }
+
+.lead {
+  margin: var(--line) 0 calc(var(--line) * 2);
+  font-style: italic;
+  font-size: clamp(21px, 2.4vw, 25px);
+  line-height: var(--line);
+  max-width: 34rem;
+}
+
+h2 {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: var(--line);
+  text-wrap: balance;
+}
+.in-text p { margin: 0 0 var(--line); max-width: 36rem; }
+.in-text ul { margin: 0 0 var(--line); padding: 0; list-style: none; }
+.in-text li { position: relative; padding-left: 1.25rem; max-width: 36rem; }
+.in-text li::before { content: "\2022"; position: absolute; left: 0.2rem; color: var(--graphite); }
+.in-text b { font-weight: 620; }
+.in-text p:has(+ ul) { margin-bottom: 0; }
+
+a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--graphite);
+  text-underline-offset: 3px;
+}
+a:hover { text-decoration-color: var(--ink); }
+a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 2px; }
+
+footer { margin-top: var(--line); }
+.note { font-size: 15px; color: var(--graphite); line-height: var(--line); }
+
+/* Phones: the margin narrows to a strip at the left edge and the titles move
+   above their text, as in the app. */
+@media (max-width: 760px) {
+  :root { --margin-w: 0px; --gap: 1.75rem; }
+  .sheet { padding: var(--line) 1.25rem calc(var(--line) * 2) 0.5rem; grid-template-columns: 0 minmax(0, 1fr); }
+  .sheet::before { left: calc(0.5rem + var(--gap) / 2 - 1px); }
+  .in-margin { grid-column: 2; text-align: left; }
+  .mark { margin-left: 0; height: calc(var(--line) * 1.5); margin-bottom: calc(var(--line) * 0.5); }
+  h1 { font-size: 24px; }
+  .lead { margin-bottom: var(--line); }
+}
+
+@media print {
+  body { background: none; }
+  .sheet::before { display: none; }
+}
+</style>
+</head>
+<body>
+<main class="sheet">
+<header class="row">
+<div class="in-margin"><svg class="mark" viewBox="0 0 408 466" aria-hidden="true"><g transform="translate(-342 -270)"><path d="M 598 392 C 575 355, 535 338, 490 338 C 430 338, 392 372, 392 422 C 392 478, 445 495, 500 512 C 555 529, 608 546, 608 602 C 608 652, 570 686, 510 686 C 465 686, 425 669, 402 632" fill="none" stroke-width="80" stroke-linecap="round" stroke-linejoin="round"/><circle cx="690" cy="330" r="50"/></g></svg></div>
+<div class="in-text">
+<h1>Saidly privacy policy</h1>
+<p class="meta">Last updated December 23, 2026</p>
+<p class="lead">Saidly records and transcribes on your phone. This policy explains what happens to your information. In short: your recordings and transcripts never leave your phone.</p>
+</div>
+</header>
+<section class="row"><h2 class="in-margin">Recordings and transcripts</h2><div class="in-text section-end"><p>Recordings, imported audio and transcripts are stored only in Saidly's private storage on this phone. Speech recognition runs on the phone, too. Saidly never uploads them, and they are left out of Android backups and device-to-device transfers. They leave the phone only when you share or export one yourself, to the app you pick.</p></div></section><section class="row"><h2 class="in-margin">No account, no analytics</h2><div class="in-text section-end"><p>There is no account and no sign-in. Saidly uses no analytics, crash reporting or remote configuration, and it never sells your information.</p></div></section><section class="row"><h2 class="in-margin">When Saidly goes online</h2><div class="in-text section-end"><p>Saidly connects to the internet for these things only:</p><ul><li><b>Speech models.</b> When you download a model, Saidly fetches it from Hugging Face (<a href="https://huggingface.co">huggingface.co</a>). Like any download, that server sees your IP address and which file was requested.</li><li><b>Purchases.</b> Saidly Pro is bought through Google Play. Google handles the payment; Saidly never sees your payment details and only asks Google Play whether Pro is active.</li><li><b>Ads in the free version.</b> See the next section.</li></ul></div></section><section class="row"><h2 class="in-margin">Ads in the free version</h2><div class="in-text section-end"><p>The free version shows banner ads from Google AdMob at the bottom of the Library and Settings screens. With Pro there are no ads, and the ad software never starts.</p><p>Where the law requires it (for example in the EEA, the UK and some US states), Google's consent form asks for your choice before any ad loads. If you agree, ads can be personalized; if not, you get non-personalized ads.</p><p>To show and measure ads and to prevent fraud, AdMob may collect your device's advertising ID, an approximate location from your IP address, and information about your device and how you interact with ads. AdMob never receives your recordings, transcripts or their titles.</p><p>Where offered, Settings → Privacy → Ad privacy choices lets you change your answer. You can reset or delete your advertising ID in Android's settings. How Google uses this data: <a href="https://policies.google.com/technologies/partner-sites">policies.google.com/technologies/partner-sites</a></p></div></section><section class="row"><h2 class="in-margin">Permissions</h2><div class="in-text section-end"><ul><li><b>Microphone:</b> only to record, and only while a recording is running.</li><li><b>Notifications:</b> to show the progress of recordings, transcriptions and downloads.</li><li><b>Internet and network state:</b> for the downloads, purchases and ads above, and to keep downloads to Wi-Fi when you ask.</li></ul></div></section><section class="row"><h2 class="in-margin">Deleting your data</h2><div class="in-text section-end"><p>Deleting a recording in Saidly removes its audio and transcript from the phone. Uninstalling Saidly removes everything it stored. Nothing is kept on a server, so there is nothing else to delete.</p></div></section><section class="row"><h2 class="in-margin">Children</h2><div class="in-text section-end"><p>Saidly is not directed at children under 13.</p></div></section><section class="row"><h2 class="in-margin">Changes</h2><div class="in-text section-end"><p>If this policy changes, the new version arrives with an app update and the date above changes.</p></div></section>
+<footer class="row">
+<div class="in-margin"></div>
+<p class="in-text note">Saidly shows this same policy in the app, under Settings → Privacy → Privacy policy.</p>
+</footer>
+</main>
+</body>
+</html>
